@@ -196,6 +196,15 @@ function pyqHtml(groups, solutions, byTag) {
 const LOGO = `<img class="logo" alt="" src="${pathToFileURL(path.join(here, '..', 'public', 'logo.svg')).href}">`;
 const cssUrl = p => pathToFileURL(path.join(here, 'node_modules', p)).href;
 
+// The offer strip that takes the place of the header row on every page of Class 8, 9 and 10 PDFs, linked to the offer page.
+// Keep the words in step with public/pdf PDFs stamped by the same strip, and with BOOSTER in lib/data.js.
+const PROMOS = {
+  'Class 10': ['Class 10 Board Booster: live Maths crash course from 14 Dec · Rs 1,499 · CBSE & ICSE', 'Book a seat: mathsetu.in/board-booster ›', 'https://mathsetu.in/board-booster'],
+  'Class 9': ['Annual exam coming? Live revision batch for Class 9 Maths', 'Get the dates: mathsetu.in/enquiry ›', 'https://mathsetu.in/enquiry?cls=class-9&for=annual'],
+  'Class 8': ['Annual exam coming? Live revision batch for Class 8 Maths', 'Get the dates: mathsetu.in/enquiry ›', 'https://mathsetu.in/enquiry?cls=class-8&for=annual'],
+};
+const promo = meta => { const p = PROMOS[meta.class]; return p && `<a class="hdr promo" href="${p[2]}"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></a>`; };
+
 function page(meta, label, subtitle, body) {
   const heading = meta.paper ? meta.title : `Chapter ${meta.chapter}: ${meta.title}`;
   const where = `${meta.class} · ${meta.board} · ${heading} · ${label}`;
@@ -206,7 +215,7 @@ ${[500, 600, 700].map(w => `<link rel="stylesheet" href="${cssUrl(`@fontsource/q
 <style>@page{@bottom-left{content:"MathSetu  ·  ${SITE}"}@bottom-center{content:"Telegram: ${TELEGRAM}  ·  ${EMAIL}"}@bottom-right{content:"Page " counter(page) " of " counter(pages)}}</style>
 </head><body>
 <div class="wm">MathSetu</div>
-<div class="hdr"><span class="brand">${LOGO}MathSetu</span><span>${esc(where)}</span></div>
+${promo(meta) || `<div class="hdr"><span class="brand">${LOGO}MathSetu</span><span>${esc(where)}</span></div>`}
 <table class="sheet"><thead><tr><td><div class="hdr-space"></div></td></tr></thead><tbody><tr><td>
 <header class="title"><div class="kicker">${[meta.class, meta.board, meta.book, label].filter(Boolean).map(esc).join(' · ')}</div>
 <h1>${esc(heading)}</h1><p>${esc(subtitle)}</p></header>

@@ -1310,3 +1310,10 @@ button.wk-card:hover{border-color:var(--sun)}
 .oly-grp h3{font-size:1.25rem}
 .oly-grp .chips a{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;font-weight:600;font-size:.92rem;text-decoration:none;color:var(--fg);transition:transform .15s,border-color .15s}
 .oly-grp .chips a:hover{transform:translateY(-2px);border-color:var(--sun);color:var(--sun)}
+
+/* Board Booster: the thin offer bar above the header, and the offer banner on chapter pages and test results. */
+.topbar{background:#1a202b;color:#e3e7ef;font-size:.86rem;padding:.45rem 0;text-align:center;line-height:1.4}
+.topbar b{color:#fff}
+.topbar a{color:var(--sun);font-weight:700;margin-left:.35rem;white-space:nowrap}
+.banner.promo .badge{margin-bottom:.5rem;display:inline-block}
+.banner.promo h2{font-size:1.25rem}

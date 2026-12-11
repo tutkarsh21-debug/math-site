@@ -10,6 +10,7 @@ import TESTS from '@/lib/tests.json';
 import TOPICS from '@/lib/topics.json';
 import { DoneButton } from '@/components/Progress';
 import { chapterFaq } from '@/lib/faq';
+import BoosterPromo from '@/components/BoosterPromo';
 
 // Search results show about 155 characters, so longer descriptions are cut at a word.
 const short = (s, n = 155) => s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)).replace(/[,;:.\s]+$/, '') + '…';
@@ -100,6 +101,7 @@ export default async function Chapter({ params }) {
             </div>);
           })}
         </div>
+        <BoosterPromo cls={p.cls} />
         {topics.length > 0 && <section className="covers">
           <h2>What this chapter covers</h2>
           <ul>{topics.map(t => <li key={t}>{t}</li>)}</ul>

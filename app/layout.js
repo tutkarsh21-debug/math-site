@@ -7,7 +7,7 @@ import InstallApp from '@/components/InstallApp';
 import Tracker from '@/components/Tracker';
 import JsonLd from '@/components/JsonLd';
 import NavMenu from '@/components/NavMenu';
-import { CLASSES, FREE_DEMO, NAV, PARENT_LOGIN, SITE, TEACHER_SIGNUP } from '@/lib/data';
+import { BOOSTER, CLASSES, FREE_DEMO, NAV, PARENT_LOGIN, SITE, TEACHER_SIGNUP } from '@/lib/data';
 
 // A rounded, friendly typeface. The site has no Hindi-script text, so only the Latin letters are loaded.
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font', display: 'swap' });
@@ -46,6 +46,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${manrope.variable}`}>
       <body>
+        <div className="topbar"><div className="wrap"><b>Class 10 Board Booster</b> · live Maths crash course from {BOOSTER.starts} · {BOOSTER.fee} <Link href="/board-booster">See the batch →</Link></div></div>
         <header className="site-header"><div className="wrap bar">
           <Brand />
           <NavMenu items={NAV} />

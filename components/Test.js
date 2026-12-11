@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import BoosterPromo from '@/components/BoosterPromo';
 import { useEffect, useRef, useState } from 'react';
 import Analysis from '@/components/Analysis';
 import { Tex } from '@/components/Tex';
@@ -122,6 +123,7 @@ export default function Test({ id, title, test, back, practice, topic, cls }) {
                   <Link className="btn btn-outline" href="/tests">All tests</Link></>}
           </div>
         </div>
+        {!practice && <BoosterPromo cls={cls} where="test" />}
         {!only && <Analysis items={test.qs.map((q, i) => ({ ch: q.ch || topic?.ch || 'test', label: q.label || topic?.label || title, lv: q.lv, ok: picked[i] === q.a, skipped: picked[i] === undefined,
             q: q.q, yours: picked[i] === undefined ? '' : q.o[picked[i]], right: q.o[q.a] }))}
           meta={{ cls: cls || '', kind: practice ? 'practice' : 'chapter', title, minutes: test.minutes, secs: used }} chapterHref={back} />}</>

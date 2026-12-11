@@ -91,3 +91,7 @@ h1,h2,strong,b,.ans{font-weight:700}
 .title{box-shadow:0 2mm 6mm rgba(30,36,48,.20)}
 .eg{border-radius:3.5mm}
 .tip{border-radius:0 3mm 3mm 0}
+
+/* The offer strip in place of the header row (Class 8, 9 and 10). */
+.hdr.promo{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.6mm;background:#1e2430;color:#fff;border-bottom:.8mm solid #faac00;text-decoration:none;font-size:9pt}
+.hdr.promo span{color:#faac00;font-weight:700}
